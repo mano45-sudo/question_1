@@ -1,0 +1,53 @@
+:root {
+    --primary: #e50914;
+    --bg: #141414;
+    --seat-avail: #444451;
+    --seat-sel: #6feaf6;
+}
+
+body {
+    background-color: var(--bg);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container { width: 100%; max-width: 600px; text-align: center; }
+.hidden { display: none; }
+
+/* Form Styling */
+.form-container input {
+    display: block; width: 100%; padding: 12px; margin: 10px 0;
+    border-radius: 5px; border: none;
+}
+
+button {
+    background: var(--primary); color: white; border: none;
+    padding: 12px 25px; border-radius: 5px; cursor: pointer; font-weight: bold;
+}
+
+/* Theater Layout */
+.screen {
+    height: 70px; width: 100%; background: white; margin: 20px 0;
+    transform: rotateX(-45deg); box-shadow: 0 3px 10px rgba(255,255,255,0.7);
+    color: black; line-height: 70px; font-weight: bold;
+}
+
+.seat-map {
+    display: grid; grid-template-columns: repeat(8, 1fr);
+    gap: 8px; justify-content: center; margin-bottom: 20px;
+}
+
+.seat {
+    background: var(--seat-avail); height: 25px; width: 30px;
+    border-top-left-radius: 10px; border-top-right-radius: 10px;
+    cursor: pointer;
+}
+
+.seat.selected { background: var(--seat-sel); }
+.seat.occupied { background: #fff; cursor: not-allowed; opacity: 0.3; }
+
+.legend { display: flex; justify-content: space-around; font-size: 0.8rem; margin: 15px 0; }
+.error { color: #ff4d4d; font-size: 0.9rem; }

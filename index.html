@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMagic | Book Your Show</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <section id="step-1" class="form-container">
+            <h2>Welcome to CineMagic</h2>
+            <p>Please enter your details to continue</p>
+            <input type="text" id="username" placeholder="Full Name" required>
+            <input type="tel" id="mobile" placeholder="Mobile Number (10 digits)" required>
+            <input type="email" id="email" placeholder="Email ID" required>
+            <button onclick="validateAndNext()">Next: Select Movie</button>
+            <p id="error-msg" class="error"></p>
+        </section>
+
+        <section id="step-2" class="hidden">
+            <div class="selection-header">
+                <select id="movie-select">
+                    <option value="12">Interstellar ($12)</option>
+                    <option value="15">The Batman ($15)</option>
+                    <option value="10">Spirited Away ($10)</option>
+                </select>
+                <select id="time-select">
+                    <option>12:00 PM</option>
+                    <option>03:30 PM</option>
+                    <option>09:00 PM</option>
+                </select>
+            </div>
+
+            <div class="theater-container">
+                <div class="screen">SCREEN</div>
+                <div id="seat-map" class="seat-map">
+                    </div>
+            </div>
+
+            <div class="legend">
+                <span><div class="seat"></div> Available</span>
+                <span><div class="seat selected"></div> Selected</span>
+                <span><div class="seat occupied"></div> Booked</span>
+            </div>
+
+            <div class="info-footer">
+                <p>Selected Seats: <span id="count">0</span> | Total: $<span id="total">0</span></p>
+                <button class="confirm-btn" onclick="showConfirmation()">Confirm Booking</button>
+            </div>
+        </section>
+
+        <section id="step-3" class="hidden">
+            <div class="summary-card">
+                <h2>Booking Confirmed!</h2>
+                <hr>
+                <div id="summary-content"></div>
+                <button onclick="location.reload()">Book Another Ticket</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
